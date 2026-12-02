@@ -1,0 +1,24 @@
+target:
+  domain: "corp.example"
+  domain_controller: "dc01.corp.example"
+  ldap_port: 389
+  use_ssl: false
+  connect_timeout: 5
+  receive_timeout: 10
+  base_dn: null
+
+authentication:
+  mode: "simple"
+  username: "auditor"
+  password_env: "KERBFORGE_PASSWORD"
+
+assessment:
+  inventory_limit: 500
+  include_users: true
+  include_computers: true
+  check_rbcd: true
+  check_shadow_credentials: true
+
+reporting:
+  output: "kerbforge-report.json"
+  log_level: "INFO"
